@@ -1,0 +1,33 @@
+{% extend 'base.html'%}
+
+{%block tittle%}
+    consulta de usuairos
+{%block content%}
+    <h1>Lista de usuarios registrados (BD)</h1>
+    <table border="1px">
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Correo</th>
+            <th>Actualizar</th>
+            <th>Eliminar</th>
+        </tr>
+        {% for u in usuarios %}
+        <tr>
+            <td>{{u.idUsuario}}</td>
+            <td>{{u.nombre}}</td>
+            <td>{{u.correo}}</td>
+            <td>
+                <a href="{{url_for('actualizarusuarioBD', id=u.idUsuario)}}">Actualizar</a>
+            </td>
+            <td>
+                <a href="{{url_for('eliminarUsuarioBD', id=u,idUsuario)}}" onclick="return confirm('Deseas eliminar a {{u.nombre}}?')">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br>
+    <p><a href="{{url_for('agregarUsuario')}}" class="btn-add">Registrar usuario nuevo</a></p>
+    <br>
+    <a href="{{ url_for('menu_principal') }}" class="btn-add">Regresar al Menú Principal</a>
+{% endblock %}

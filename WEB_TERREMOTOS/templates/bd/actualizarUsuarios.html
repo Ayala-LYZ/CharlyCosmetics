@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Modificar Usuario
+{% endblock %}
+
+{% block content %}
+    <h1>Actualizar datos del usuario</h1>
+
+    <form method="POST" action="{{ url_for('actualizarUsuarioBD', id=usr.idUsuario) }}" enctype="multipart/form-data">
+        <label for="NombreU">Nombre Completo:</label>
+        <input type="text" name="NombreU" id="NombreU" value="{{ usr.nombre }}" required>
+        <br><br>
+
+        <label for="CorreoU">Correo Electrónico:</label>
+        <input type="email" name="CorreoU" id="CorreoU" value="{{ usr.correo }}" required>
+        <br><br>
+
+        <label for="ContraseñaU">Nueva Contraseña (dejar en blanco para conservar la actual):</label>
+        <input type="password" name="ContraseñaU" id="ContraseñaU">
+        <br><br>
+
+        <!-- Campo para la Foto de Perfil -->
+        <label for="foto">Foto de Perfil:</label>
+        {% if usr.foto %}
+            <br>
+            <img src="{{ url_for('obtenerFotoU', id=usr.idUsuario) }}" alt="Foto actual" class="img-producto" style="width: 100px; margin-bottom: 10px;">
+            <br>
+        {% endif %}
+        <input type="file" name="foto" id="foto" accept="image/*">
+        <br><br>
+
+        <input type="submit" value="Actualizar Usuario">
+    </form>
+
+    <br>
+    <a href="{{ url_for('mostrar_usuarios_BD') }}" class="btn-add">Regresar</a>
+{% endblock %}

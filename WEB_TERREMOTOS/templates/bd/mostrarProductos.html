@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Consulta de productos
+{% endblock %}
+
+{% block content %}
+    <h1>Lista de productos de la BD</h1>
+    
+    <table border="1px">
+        <thead>
+            <tr>
+                <th>Clave</th>
+                <th>Nombre</th>
+                <th>Foto</th>
+                <th>Precio</th>
+                <th>Existencia</th>
+                <th>Actualizar</th>
+                <th>Eliminar</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in prods %}
+                <tr>
+                    <td>{{ p.idProducto }}</td>
+                    
+                    <!--  Usamos p.Nombre con N mayúscula según tu modelo Dao.py -->
+                    <td>{{ p.Nombre }}</td>
+                    <td>{{p.foto}}</td>
+                    
+                    <!-- Mapeados a p.precio y p.existencia en Dao.py -->
+                    <td>${{ p.precio }}</td>
+                    <td>{{ p.existencia }}</td>
+                    
+                    <!-- Enlace para actualizar -->
+                    <td>
+                        <a href="{{ url_for('actualizarProductoBD', id=p.idProducto) }}">Actualizar</a>
+                    </td>
+                    
+                    <!-- Enlace para eliminar -->
+                    <td>
+                        <a href="#" onclick="eliminarProductoBD('{{ p.Nombre }}', '{{ p.idProducto }}')">Eliminar</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <br>
+    <p>
+        <a href="{{ url_for('agregarProdBD') }}" class="btn-add">Registrar producto nuevo</a>
+    </p>
+
+    <!-- Script de confirmación e interacción para eliminar -->
+    <script>
+        function eliminarProductoBD(nombre, id) {
+            if (confirm("¿Estás seguro de eliminar el producto " + nombre + "?")) {
+                window.location.href = "/EliminarProductoBD/" + id;
+            }
+        }
+    </script>
+{% endblock %}

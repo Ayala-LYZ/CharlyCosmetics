@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Login | Charly Cosmetics
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 450px;">
+    <h1 class="text-center mb-4">Iniciar sesión</h1>
+    
+    <form method="POST">
+        <div class="mb-3">
+            <label for="Correo" class="form-label">Correo electrónico:</label>
+            <input type="email" class="form-control" name="Correo" id="Correo" required>
+        </div>
+        
+        <div class="mb-3">
+            <label for="Contraseña" class="form-label">Contraseña:</label>
+            <input type="password" class="form-control" name="Contraseña" id="Contraseña" required>
+        </div>
+        
+        <button type="submit" class="btn btn-dark w-100 mb-3">Iniciar sesión</button>
+        
+        <div class="text-center">
+            <a href="{{ url_for('agregarUsuarioBD') }}">¿No tienes cuenta? Regístrate</a>
+        </div>
+    </form>
+
+    {% if msg %}
+        <div class="alert alert-danger mt-3 text-center" role="alert">
+            {{ msg }}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

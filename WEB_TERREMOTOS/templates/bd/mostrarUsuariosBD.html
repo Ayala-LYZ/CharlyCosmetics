@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Gestión de Usuarios
+{% endblock %}
+
+{% block content %}
+    <h1>Lista de Usuarios</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Foto</th>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Rol</th>
+                <th>Actualizar</th>
+                <th>Eliminar</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in usuarios %}
+                <tr>
+                    <td>{{ u.idUsuario }}</td>
+                    
+                    <!-- Foto de perfil del usuario -->
+                    <td>
+                        {% if u.foto %}
+                            <img src="{{ url_for('obtenerFotoU', id=u.idUsuario) }}" 
+                                 alt="{{ u.nombre }}" 
+                                 class="img-producto">
+                        {% else %}
+                            <img src="{{ url_for('static', filename='img/default-user.png') }}" 
+                                 alt="Usuario sin foto" 
+                                 class="img-producto">
+                        {% endif %}
+                    </td>
+                    
+                    <td>{{ u.nombre }}</td>
+                    <td>{{ u.correo }}</td>
+                    <td>{{ u.Rol if u.Rol else 'Cliente' }}</td>
+                    
+                    <td>
+                        <a href="{{ url_for('actualizarUsuarioBD', id=u.idUsuario) }}" class="btn-edit">Actualizar</a>
+                    </td>
+                    <td>
+                        <a href="#" onclick="eliminarUsuarioBD('{{ u.Nombre }}', '{{ u.idUsuario }}')" class="btn-delete">Eliminar</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="footer-actions">
+        <a href="{{ url_for('agregarUsuarioBD') }}" class="btn-add">Registrar usuario nuevo</a>
+        <a href="{{ url_for('menu_principal') }}" class="btn-add">Regresar al Menú Principal</a>
+
+    </div>
+
+    <script>
+        function eliminarUsuarioBD(nombre, id) {
+            if (confirm("¿Estás seguro de eliminar al usuario " + nombre + "?")) {
+                window.location.href = "/EliminarUsuarioBD/" + id;
+            }
+        }
+    </script>
+{% endblock %}

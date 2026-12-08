@@ -1,0 +1,14 @@
+{%extends 'base.html'%}
+{%block title%}
+    Menu principal
+{%endblock%}
+
+{%block content%}
+    <h1>Hola, bienvenido a Charly Cosmetics</h1>
+    <a href="{{url_for('mostrar_productos_BD')}}" class="btn-add">Ver productos</a>
+    <br><br>
+    <a href="{{url_for('mostrar_usuarios_BD')}}" class="btn-add">Ver Usuarios</a>
+    <br><br>
+    <a href="{{url_for('mostrar_tarjetas_BD')}}" class="btn-add">Ver Tarjetas</a>
+    <br><br>
+{%endblock%}

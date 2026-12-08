@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Modificar Producto
+{% endblock %}
+
+{% block content %}
+    <h1>Actualizando producto</h1>
+    
+    <form method="POST" action="{{ url_for('actualizarProductoBD', id=prod.idProducto) }}" enctype="multipart/form-data">
+        <label for="NombreP">Nombre:</label>
+        <input type="text" name="NombreP" id="NombreP" value="{{ prod.Nombre }}" required>
+        <br>
+        
+        <label for="PrecioP">Precio:</label>
+        <input type="number" step="0.01" name="PrecioP" id="PrecioP" value="{{ prod.precio }}" required>
+        <br>
+        
+        <label for="DescP">Descripción:</label>
+        <input type="text" name="DescP" id="DescP" value="{{ prod.Descripcion }}" required>
+        <br>
+        
+        <label for="Existencia">Existencia:</label>
+        <input type="number" name="ExistenciaP" id="ExistenciaP" value="{{ prod.Existencia }}" required>
+        <br>
+        
+        <label for="foto">Foto de producto:</label>
+        <input type="file" name="foto" id="foto" accept="image/*">
+        <br>
+        <label for="estatus">Estatus</label>
+        <input type="text" name="EstatusP" id="EstatusP">
+
+        <input type="submit" value="Actualizar producto">
+    </form>
+
+    <br>
+    <a href="{{ url_for('mostrar_productos_BD') }}"  class="btn-add">Regresar</a>
+{% endblock %}

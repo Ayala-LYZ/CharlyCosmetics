@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Agregar Producto
+{% endblock %}
+
+{% block content %}
+    <h1>Registrar Producto Nuevo</h1>
+
+    <form method="POST" action="{{ url_for('agregarProdBD') }}" enctype="multipart/form-data">
+        <label for="NombreP">Nombre del producto:</label><br>
+        <input type="text" name="NombreP" id="NombreP" required><br>
+
+        <label for="PrecioP">Precio:</label><br>
+        <input type="number" step="0.01" name="PrecioP" id="PrecioP" required><br>
+
+        <label for="ExistenciaP">Existencia / Stock:</label><br>
+        <input type="number" name="ExistenciaP" id="ExistenciaP" required><br>
+
+        <label for="DescripcionP">Descripción:</label><br>
+        <textarea name="DescripcionP" id="DescripcionP"></textarea><br>
+
+        <label for="EspecificacionP">Especificación:</label><br>
+        <input type="text" name="EspecificacionP" id="EspecificacionP"><br>
+
+        <label for="foto">Seleccionar Fotografía:</label><br>
+        <input type="file" name="foto" id="foto" accept="image/*"><br>
+
+        <label for="estatus">Estatus</label>
+        <input type="text" name="EstatusP" id="EstatusP" required>
+
+        <input type="submit" value="Guardar Producto">
+    </form>
+
+    <br>
+    <a href="{{ url_for('mostrar_productos_BD') }}" class="btn-add">Regresar</a>
+{% endblock %}

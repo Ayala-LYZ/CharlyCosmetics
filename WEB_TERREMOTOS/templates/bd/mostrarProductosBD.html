@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Consulta de Productos BD
+{% endblock %}
+
+{% block content %}
+    <h1>Lista de productos de la BD</h1>
+
+    <table border="1px">
+        <thead>
+            <tr>
+                <th>Clave</th>
+                <th>Foto</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Existencia</th>
+                <th>Actualizar</th>
+                <th>Eliminar</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in prods %}
+                <tr>
+                    <td>{{ p.idProducto }}</td>
+                    
+                    <!-- Muestra la foto desde la BD usando la ruta obtenerFoto -->
+                    <td>
+                        <img src="{{ url_for('obtenerFoto', idProd=p.idProducto) }}" 
+                             alt="{{ p.Nombre }}" 
+                             width="60" 
+                             height="60" 
+                             style="object-fit: cover;">
+                    </td>
+                    
+                    <td>{{ p.Nombre }}</td>
+                    <td>${{ p.precio }}</td>
+                    <td>{{ p.Existencia }}</td>
+                    
+                    <td>
+                        <a href="{{ url_for('actualizarProductoBD', id=p.idProducto) }}">Actualizar</a>
+                    </td>
+
+                    <td>
+                        <a href="#" onclick="eliminarProductoBD('{{ p.Nombre }}', '{{ p.idProducto }}')">Eliminar</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p>
+        <a href="{{ url_for('agregarProdBD') }}" class="btn-add">Registrar producto nuevo</a>
+    </p>
+    <a href="{{ url_for('menu_principal') }}" class="btn-add">Regresar al Menú Principal</a>
+    <br>
+    <br>
+    
+    <script>
+        function eliminarProductoBD(nombre, id) {
+            if (confirm("¿Estás seguro de eliminar el producto " + nombre + "?")) {
+                window.location.href = "/EliminarProductoBD/" + id;
+            }
+        }
+    </script>
+{% endblock %}

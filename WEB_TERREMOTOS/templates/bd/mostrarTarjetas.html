@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Consulta de Tarjetas
+{% endblock %}
+
+{% block content %}
+    <h1>Lista de Tarjetas Registradas (BD)</h1>
+    <table border="1px">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Número</th>
+                <th>Banco</th>
+                <th>Saldo</th>
+                <th>Estatus</th>
+                <th>ID Usuario</th>
+                <th>Actualizar</th>
+                <th>Eliminar</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for t in tarjetas %}
+            <tr>
+                <td>{{ t.idTarjeta }}</td>
+                <td>**** **** **** {{ t.Numero[-4:] }}</td>
+                <td>{{ t.Banco }}</td>
+                <td>${{ t.Saldo }}</td>
+                <td>{{ 'Activa' if t.Estatus == 1 else 'Inactiva' }}</td>
+                <td>{{ t.idUsuario }}</td>
+                <td>
+                    <a href="{{ url_for('actualizarTarjetaBD', id=t.idTarjeta) }}">Actualizar</a>
+                </td>
+                <td>
+                    <a href="#" onclick="eliminarTarjeta('{{ t.Banco }}', '{{ t.idTarjeta }}')">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <br>
+    <p><a href="{{ url_for('agregarTarjetaBD') }}" class="btn-add">Registrar tarjeta nueva</a></p>
+    <br>
+    <a href="{{ url_for('menu_principal') }}"class="btn-add">Regresar al Menú Principal</a>
+    <script>
+        function eliminarTarjeta(banco, id) {
+            if (confirm("¿Estás seguro de eliminar la tarjeta de " + banco + "?")) {
+                window.location.href = "/EliminarTarjetaBD/" + id;
+            }
+        }
+    </script>
+{% endblock %}

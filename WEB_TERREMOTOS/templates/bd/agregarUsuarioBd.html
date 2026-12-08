@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Agregar Usuario
+{% endblock %}
+
+{% block content %}
+    <h1>Registrar Usuario</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        <label for="NombreU">Nombre Completo:</label>
+        <input type="text" name="NombreU" id="NombreU" required>
+        <br>
+
+        <label for="CorreoU">Correo Electronico:</label>
+        <input type="email" name="CorreoU" id="CorreoU" required>
+        <br>
+
+        <label for="ContraseñaU">Contraseña:</label>
+        <input type="password" name="ContraseñaU" id="ContraseñaU" required>
+        <br>
+
+        <!-- Campo opcional para subir la foto desde el registro -->
+        <label for="foto">Foto de Perfil:</label>
+        <input type="file" name="foto" id="foto" accept="image/*">
+        <br>
+
+        <label for="estatus">Estatus:</label>
+        <input type="text" name="EstatusU" id="EstatusU">
+        <br>
+
+        <label for="rol">Rol:</label>
+        <input type="RolU" name="RolU" id="RolU">
+        <br>
+
+        <input type="submit" value="Guardar Usuario">
+    </form>
+    <br>
+    <a href="{{ url_for('mostrar_usuarios_BD') }}" class="btn-add">Regresar</a>
+{% endblock %}
