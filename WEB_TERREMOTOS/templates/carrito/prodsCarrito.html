@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block title %}Mi Carrito | Charly Cosmetics{% endblock %}
+
+{# Mostramos los productos guardados en detallecarrito (pasados como 'deseos' desde verCarrito)
+   junto con sus cantidades, subtotales y acciones de edición/eliminación #}
+{% block page_content %}
+    <h1>Tu Carrito de Compras</h1>
+
+    {% if deseos %}
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Nombre</th>
+                        <th>Precio Unitario</th>
+                        <th>Cantidad</th>
+                        <th>Subtotal</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in deseos %}
+                        <tr>
+                            <td>
+                                {# Reutilizamos obtenerFoto para mostrar el BLOB del producto o 0.jpg si no hay foto #}
+                                {% if item.producto.foto %}
+                                    <img src="{{ url_for('obtenerFoto', idProd=item.producto.idProducto) }}" alt="{{ item.producto.Nombre }}" class="img-producto">
+                                {% else %}
+                                    <img src="{{ url_for('static', filename='0.jpg') }}" alt="{{ item.producto.Nombre }}" class="img-producto">
+                                {% endif %}
+                            </td>
+                            <td>
+                                <strong>{{ item.producto.Nombre }}</strong><br>
+                                {# Mostramos Existencia (mapeada a Stock en Producto) para que el usuario vea el tope #}
+                                <small style="color: var(--text-secondary);">Stock: {{ item.producto.Existencia }}</small>
+                            </td>
+                            <td>${{ '%.2f'|format(item.producto.precio) }}</td>
+                            <td>
+                                {# Formulario que envía la nueva cantidad a POST /actualizarCantidadCarrito/<idDetalleCarrito> #}
+                                <form method="POST" action="{{ url_for('actualizarCantidadCarrito', idDetalle=item.idDetalleCarrito) }}" class="form-inline">
+                                    <input type="number" name="cantidad" value="{{ item.Cantidad }}" min="1" max="{{ item.producto.Existencia }}" class="qty-input">
+                                    <button type="submit" class="btn-edit" style="padding: 6px 10px; margin-left: 5px;">Actualizar</button>
+                                </form>
+                            </td>
+                            {# Subtotal calculado con DetalleCarrito.subtotal() #}
+                            <td><strong>${{ '%.2f'|format(item.subtotal()) }}</strong></td>
+                            <td>
+                                {# Enlace a /eliminarDelCarrito/<idDetalleCarrito> con confirmación previa en JS #}
+                                <a href="{{ url_for('eliminarDelCarrito', idDetalle=item.idDetalleCarrito) }}"
+                                   class="btn-delete"
+                                   onclick="return confirm('¿Quitar {{ item.producto.Nombre }} del carrito?');">
+                                    Quitar
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {# Sección inferior: acciones sobre el carrito, contador de unidades, total y paso a checkout #}
+        <div class="row" style="margin-top: 30px; border-top: 1px solid var(--border-color); padding-top: 25px;">
+            <div class="col-sm-6">
+                {# Vuelve al catálogo para seguir agregando productos #}
+                <a href="{{ url_for('catalogo') }}" class="btn-add">Seguir Comprando</a>
+                {# Llama a /vaciarCarrito para borrar todos los detalles y dejar NoUnidades en 0 #}
+                <a href="{{ url_for('vaciarCarrito') }}" class="btn-delete" style="margin-left: 10px; padding: 10px 18px;"
+                   onclick="return confirm('¿Seguro que deseas vaciar todo tu carrito?');">
+                    Vaciar Carrito
+                </a>
+            </div>
+            <div class="col-sm-6 text-right">
+                {# carrito.NoUnidades viene sincronizado desde Carrito.recalcular_unidades() #}
+                <p style="margin-bottom: 5px;">Unidades totales: <strong>{{ carrito.NoUnidades }}</strong></p>
+                <h2 style="text-align: right; color: var(--accent-gold); margin-top: 0;">
+                    Total: ${{ '%.2f'|format(total) }}
+                </h2>
+
+                {# Lleva a GET /checkout para revisar el resumen final y elegir tarjeta de pago #}
+                <div style="margin-top: 15px;">
+                    <a href="{{ url_for('checkout') }}" class="btn-add">
+                        Finalizar Compra
+                    </a>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        {# Si el carrito no tiene elementos, evitamos mostrar tabla vacía y mandamos al catálogo #}
+        <div class="text-center" style="padding: 40px 0;">
+            <p>Tu carrito está vacío.</p>
+            <a href="{{ url_for('catalogo') }}" class="btn-add">Explorar Catálogo</a>
+        </div>
+    {% endif %}
+{% endblock %}
