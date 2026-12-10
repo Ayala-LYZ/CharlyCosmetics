@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}Confirmar Compra | Charly Cosmetics{% endblock %}
+
+{% block page_content %}
+    <h2>Confirmar Compra</h2>
+
+    {# Recorremos 'detalles' (que viene de carrito.detalles desde la ruta GET /checkout)
+       para mostrar un resumen claro de lo que el usuario está a punto de pagar #}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Foto</th>
+                <th>Producto</th>
+                <th>Precio unitario</th>
+                <th>Cantidad</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for d in detalles %}
+                <tr>
+                    <td>
+                        {# Si el producto tiene foto guardada en BD (BLOB), pedimos la imagen a la ruta
+                           obtenerFoto; si no tiene, cargamos static/0.jpg como imagen de respaldo #}
+                        {% if d.producto.foto %}
+                            <img src="{{ url_for('obtenerFoto', idProd=d.producto.idProducto) }}"
+                                 alt="{{ d.producto.Nombre }}"
+                                 style="width: 55px; height: 55px; object-fit: cover;">
+                        {% else %}
+                            <img src="{{ url_for('static', filename='0.jpg') }}"
+                                 alt="{{ d.producto.Nombre }}"
+                                 style="width: 55px; height: 55px; object-fit: cover;">
+                        {% endif %}
+                    </td>
+                    {# Accedemos a los campos del modelo Producto a través de la relación d.producto #}
+                    <td>{{ d.producto.Nombre }}</td>
+                    <td>${{ '%.2f'|format(d.producto.precio) }}</td>
+                    <td>{{ d.Cantidad }}</td>
+                    {# Llamamos al método subtotal() de DetalleCarrito para mostrar el importe de la fila #}
+                    <td>${{ '%.2f'|format(d.subtotal()) }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {# Mostramos el 'total' calculado en main.py (no en el navegador) para evitar alteraciones de precio #}
+    <h4>Total a pagar: ${{ '%.2f'|format(total) }}</h4>
+
+    {# Enviamos por POST a finalizarCompra para que el servidor valide saldo y stock y registre el pedido #}
+    <form method="POST" action="{{ url_for('finalizarCompra') }}">
+        <div class="form-group">
+            <label for="idTarjeta">Selecciona tu tarjeta:</label>
+            {# Llenamos el selector con 'tarjetas' (filtradas en main.py por idUsuario actual y Estatus=1) #}
+            <select name="idTarjeta" id="idTarjeta" class="form-control" required>
+                {% for t in tarjetas %}
+                    <option value="{{ t.idTarjeta }}">
+                        {{ t.Banco }} - Terminación {{ t.Numero[-4:] }} (Saldo: ${{ '%.2f'|format(t.Saldo) }})
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        {# Dispara el procesamiento de la compra en POST /finalizarCompra #}
+        <button type="submit" class="btn btn-success">Pagar y finalizar compra</button>
+        {# Regresa a GET /verCarrito por si el usuario quiere cambiar cantidades o quitar algo #}
+        <a href="{{ url_for('verCarrito') }}" class="btn btn-default">Volver al carrito</a>
+    </form>
+{% endblock %}

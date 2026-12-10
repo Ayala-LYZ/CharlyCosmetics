@@ -1,14 +1,27 @@
-{%extends 'base.html'%}
-{%block title%}
-    Menu principal
-{%endblock%}
+{% extends 'base.html' %}
 
-{%block content%}
-    <h1>Hola, bienvenido a Charly Cosmetics</h1>
-    <a href="{{url_for('mostrar_productos_BD')}}" class="btn-add">Ver productos</a>
-    <br><br>
-    <a href="{{url_for('mostrar_usuarios_BD')}}" class="btn-add">Ver Usuarios</a>
-    <br><br>
-    <a href="{{url_for('mostrar_tarjetas_BD')}}" class="btn-add">Ver Tarjetas</a>
-    <br><br>
-{%endblock%}
+{% block title %}Menú Principal | Charly Cosmetics{% endblock %}
+
+{#Accesos rapidos a catalogo, carrito y modulos de gestion#}
+{% block page_content %}
+    <h1>Bienvenido a Charly Cosmetics</h1>
+    <p class="text-center" style="margin-bottom: 35px;">Selecciona una sección para continuar</p>
+
+    <div class="row text-center">
+        <div class="col-sm-6" style="margin-bottom: 20px;">
+            <a href="{{ url_for('catalogo') }}" class="btn-add" style="width: 100%;">Catálogo por Categoría</a>
+        </div>
+        <div class="col-sm-6" style="margin-bottom: 20px;">
+            <a href="{{ url_for('verCarrito') }}" class="btn-add" style="width: 100%;">Mi Carrito de Compras</a>
+        </div>
+        <div class="col-sm-4" style="margin-bottom: 20px;">
+            <a href="{{ url_for('mostrar_productos_BD') }}" class="btn-add" style="width: 100%;">Gestión Productos</a>
+        </div>
+        <div class="col-sm-4" style="margin-bottom: 20px;">
+            <a href="{{ url_for('mostrar_usuarios_BD') }}" class="btn-add" style="width: 100%;">Gestión Usuarios</a>
+        </div>
+        <div class="col-sm-4" style="margin-bottom: 20px;">
+            <a href="{{ url_for('mostrar_tarjetas_BD') }}" class="btn-add" style="width: 100%;">Gestión Tarjetas</a>
+        </div>
+    </div>
+{% endblock %}
