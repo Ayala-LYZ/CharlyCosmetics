@@ -20,16 +20,6 @@
         <label for="EstatusT">Estatus (1 para Activo, 0 para Inactivo):</label><br>
         <input type="number" name="EstatusT" id="EstatusT" value="{{ tarjeta.Estatus }}" required><br><br>
 
-        <!-- Si tu tarjeta también guarda o relaciona un usuario, puedes agregar el select aquí: -->
-        <!-- 
-        <label for="UsuarioT">Usuario:</label><br>
-        <select name="UsuarioT" id="UsuarioT">
-            {% for u in usuarios %}
-                <option value="{{ u.idUsuario }}" {% if tarjeta.idUsuario == u.idUsuario %}selected{% endif %}>{{ u.NombreCompleto }}</option>
-            {% endfor %}
-        </select><br><br>
-        -->
-
         <input type="submit" value="Guardar Cambios">
     </form>
 
