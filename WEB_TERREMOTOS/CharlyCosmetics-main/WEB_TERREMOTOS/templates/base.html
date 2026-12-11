@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Charly Cosmetics{% endblock %}</title>
+
+    <!-- Bootstrap 3 CSS y Glyphicons por CDN (evita error de bootstrap_find_resource en Python 3.15) -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    
+    <!-- Fuentes y tema Dark Luxury -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    {% block styles %}{% endblock %}
+</head>
+<body>
+    <!-- Barra de navegación adaptada a la estética Dark Luxury -->
+    <nav class="navbar navbar-inverse navbar-fixed-top luxury-navbar">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-luxury" aria-expanded="false">
+                    <span class="sr-only">Navegación</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand luxury-brand" href="{{ url_for('inicio') }}">CHARLY COSMETICS</a>
+            </div>
+
+            <div class="collapse navbar-collapse" id="navbar-luxury">
+                <ul class="nav navbar-nav">
+                    <li><a href="{{ url_for('catalogo') }}">Catálogo</a></li>
+                    {% if current_user.is_authenticated %}
+                        <li><a href="{{ url_for('menu_principal') }}">Panel</a></li>
+                        <li><a href="{{ url_for('verCarrito') }}">Carrito</a></li>
+                    {% endif %}
+                </ul>
+
+                <ul class="nav navbar-nav navbar-right">
+                    {% if current_user.is_authenticated %}
+                        <li class="dropdown">
+                            <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                                <span class="glyphicon glyphicon-user"></span> {{ current_user.nombre }} <span class="caret"></span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a href="{{ url_for('verPerfil', idUsuario=current_user.idUsuario) }}">
+                                        <span class="glyphicon glyphicon-edit"></span> Ver / Editar mi perfil
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{{ url_for('Logout') }}" class="nav-logout">
+                                        <span class="glyphicon glyphicon-log-out"></span> Cerrar Sesión
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    {% else %}
+                        <li><a href="{{ url_for('login') }}">Iniciar Sesión</a></li>
+                        <li><a href="{{ url_for('registrarCliente') }}">Registrarse</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenedor principal con mensajes flash de Flask y bloque para cada vista -->
+    <div class="container luxury-wrapper">
+        <main class="luxury-main">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }} alert-dismissible luxury-alert" role="alert">
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% block page_content %}{% endblock %}
+        </main>
+    </div>
+
+    <footer class="luxury-footer">
+        <div class="container">
+            <p>&copy; 2026 Charly Cosmetics &mdash; Alta Cosmética &amp; Elegancia</p>
+        </div>
+    </footer>
+
+    <!-- jQuery y Bootstrap 3 JS -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

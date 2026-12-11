@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Gestión de Usuarios
+{% endblock %}
+
+{# [MODIFICADO] Se cambió 'block content' por 'block page_content' para coincidir con base.html #}
+{% block page_content %}
+    <h1>Lista de Usuarios</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Foto</th>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Rol</th>
+                {# [AGREGADO] Columnas de acción visibles solo para el Administrador #}
+                {% if current_user.is_authenticated and current_user.is_admin() %}
+                    <th>Actualizar</th>
+                    <th>Eliminar</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in usuarios %}
+                <tr>
+                    <td>{{ u.idUsuario }}</td>
+                    
+                    <td>
+                        {% if u.foto %}
+                            <img src="{{ url_for('obtenerFotoU', id=u.idUsuario) }}" 
+                                 alt="{{ u.nombre }}" 
+                                 class="img-producto">
+                        {% else %}
+                            <img src="{{ url_for('static', filename='img/default-user.png') }}" 
+                                 alt="Usuario sin foto" 
+                                 class="img-producto">
+                        {% endif %}
+                    </td>
+                    
+                    <td>{{ u.nombre }}</td>
+                    <td>{{ u.correo }}</td>
+                    <td>{{ u.Rol if u.Rol else 'Cliente' }}</td>
+                    
+                    {# [AGREGADO] Botones protegidos por rol Administrador #}
+                    {% if current_user.is_authenticated and current_user.is_admin() %}
+                        <td>
+                            <a href="{{ url_for('actualizarUsuarioBD', id=u.idUsuario) }}" class="btn-edit">Actualizar</a>
+                        </td>
+                        <td>
+                            {# [MODIFICADO] Se corrigió 'u.Nombre' (mayúscula) por 'u.nombre' (minúscula) como está en el modelo #}
+                            <a href="#" onclick="eliminarUsuarioBD('{{ u.nombre }}', '{{ u.idUsuario }}')" class="btn-delete">Eliminar</a>
+                        </td>
+                    {% endif %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="footer-actions">
+        {# [AGREGADO] Botón de alta administrativa solo visible para el Administrador #}
+        {% if current_user.is_authenticated and current_user.is_admin() %}
+            <a href="{{ url_for('agregarUsuarioBD') }}" class="btn-add">Registrar usuario nuevo</a>
+        {% endif %}
+        <a href="{{ url_for('menu_principal') }}" class="btn-add">Regresar al Menú Principal</a>
+    </div>
+
+    <script>
+        function eliminarUsuarioBD(nombre, id) {
+            if (confirm("¿Estás seguro de eliminar al usuario " + nombre + "?")) {
+                window.location.href = "/EliminarUsuarioBD/" + id;
+            }
+        }
+    </script>
+{% endblock %}

@@ -1,0 +1,9 @@
+{%extends 'base.html'%}
+{%block tittle%}
+    Producto {{prod.id}}
+{%endblock%}
+{%block page_content%}
+    <h1>detalles del productos {{prod.nombre}}</h1>
+    <p>su precio es {{prod.precio}}</p>
+    <a href="/productos"> regresar</a>
+{%endblock%}

@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Consulta de Productos BD
+{% endblock %}
+
+{# [MODIFICADO] Se cambió 'block content' por 'block page_content' para coincidir con base.html #}
+{% block page_content %}
+    <h1>Lista de productos de la BD</h1>
+
+    <table border="1px">
+        <thead>
+            <tr>
+                <th>Clave</th>
+                <th>Foto</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Existencia</th>
+                {# [AGREGADO] Las columnas de Actualizar y Eliminar solo aparecen para el Administrador #}
+                {% if current_user.is_authenticated and current_user.is_admin() %}
+                    <th>Actualizar</th>
+                    <th>Eliminar</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in prods %}
+                <tr>
+                    <td>{{ p.idProducto }}</td>
+                    
+                    <td>
+                        <img src="{{ url_for('obtenerFoto', idProd=p.idProducto) }}" 
+                             alt="{{ p.Nombre }}" 
+                             width="60" 
+                             height="60" 
+                             style="object-fit: cover;">
+                    </td>
+                    
+                    <td>{{ p.Nombre }}</td>
+                    <td>${{ p.precio }}</td>
+                    <td>{{ p.Existencia }}</td>
+                    
+                    {# [AGREGADO] Botones de edición y baja protegidos por rol de Administrador #}
+                    {% if current_user.is_authenticated and current_user.is_admin() %}
+                        <td>
+                            <a href="{{ url_for('actualizarProductoBD', id=p.idProducto) }}">Actualizar</a>
+                        </td>
+
+                        <td>
+                            <a href="#" onclick="eliminarProductoBD('{{ p.Nombre }}', '{{ p.idProducto }}')">Eliminar</a>
+                        </td>
+                    {% endif %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {# [AGREGADO] El botón de registrar producto nuevo solo se muestra al Administrador #}
+    {% if current_user.is_authenticated and current_user.is_admin() %}
+        <p>
+            <a href="{{ url_for('agregarProdBD') }}" class="btn-add">Registrar producto nuevo</a>
+        </p>
+    {% endif %}
+
+    <a href="{{ url_for('menu_principal') }}" class="btn-add">Regresar al Menú Principal</a>
+    <br>
+    <br>
+    
+    <script>
+        function eliminarProductoBD(nombre, id) {
+            if (confirm("¿Estás seguro de eliminar el producto " + nombre + "?")) {
+                window.location.href = "/EliminarProductoBD/" + id;
+            }
+        }
+    </script>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Menú Principal | Charly Cosmetics{% endblock %}
+
+{# Accesos rapidos a catalogo, carrito y modulos de gestion #}
+{% block page_content %}
+    <h1>Bienvenido a Charly Cosmetics</h1>
+    <p class="text-center" style="margin-bottom: 35px;">Selecciona una sección para continuar</p>
+
+    <div class="row text-center">
+        <div class="col-sm-6" style="margin-bottom: 20px;">
+            <a href="{{ url_for('catalogo') }}" class="btn-add" style="width: 100%;">Catálogo por Categoría</a>
+        </div>
+        <div class="col-sm-6" style="margin-bottom: 20px;">
+            <a href="{{ url_for('verCarrito') }}" class="btn-add" style="width: 100%;">Mi Carrito de Compras</a>
+        </div>
+
+        {# [AGREGADO] Solo el Administrador ve los paneles de gestión de Productos, Usuarios y Tarjetas #}
+        {% if current_user.is_authenticated and current_user.is_admin() %}
+            <div class="col-sm-4" style="margin-bottom: 20px;">
+                <a href="{{ url_for('mostrar_productos_BD') }}" class="btn-add" style="width: 100%;">Gestión Productos</a>
+            </div>
+            <div class="col-sm-4" style="margin-bottom: 20px;">
+                <a href="{{ url_for('mostrar_usuarios_BD') }}" class="btn-add" style="width: 100%;">Gestión Usuarios</a>
+            </div>
+            <div class="col-sm-4" style="margin-bottom: 20px;">
+                <a href="{{ url_for('mostrar_tarjetas_BD') }}" class="btn-add" style="width: 100%;">Gestión Tarjetas</a>
+            </div>
+        {% else %}
+            {# [AGREGADO] Para el Cliente mostramos un acceso directo a sus tarjetas y datos en su perfil #}
+            <div class="col-sm-12" style="margin-bottom: 20px;">
+                <a href="{{ url_for('verPerfil', idUsuario=current_user.idUsuario) }}" class="btn-add" style="width: 100%;">Mi Perfil y Mis Tarjetas</a>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

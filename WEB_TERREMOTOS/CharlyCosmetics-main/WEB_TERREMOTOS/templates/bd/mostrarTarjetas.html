@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Consulta de Tarjetas
+{% endblock %}
+
+{# [MODIFICADO] Se cambió 'block content' por 'block page_content' para coincidir con base.html #}
+{% block page_content %}
+    <h1>Lista de Tarjetas Registradas (BD)</h1>
+    <table border="1px">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Número</th>
+                <th>Banco</th>
+                <th>Saldo</th>
+                <th>Estatus</th>
+                <th>ID Usuario</th>
+                {# [AGREGADO] Solo el Administrador puede modificar saldos o estatus de tarjetas #}
+                {% if current_user.is_authenticated and current_user.is_admin() %}
+                    <th>Actualizar</th>
+                {% endif %}
+                <th>Eliminar</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for t in tarjetas %}
+            <tr>
+                <td>{{ t.idTarjeta }}</td>
+                <td>**** **** **** {{ t.Numero[-4:] }}</td>
+                <td>{{ t.Banco }}</td>
+                <td>${{ t.Saldo }}</td>
+                <td>{{ 'Activa' if t.Estatus == 1 else 'Inactiva' }}</td>
+                <td>{{ t.idUsuario }}</td>
+                {# [AGREGADO] Enlace de actualización oculto para clientes #}
+                {% if current_user.is_authenticated and current_user.is_admin() %}
+                    <td>
+                        <a href="{{ url_for('actualizarTarjetaBD', id=t.idTarjeta) }}">Actualizar</a>
+                    </td>
+                {% endif %}
+                <td>
+                    <a href="#" onclick="eliminarTarjeta('{{ t.Banco }}', '{{ t.idTarjeta }}')">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <br>
+    {# [MODIFICADO] Si es Admin va al alta general (/AgregarTarjetaBD); si es Cliente va a su perfil (/verPerfil) #}
+    {% if current_user.is_authenticated and current_user.is_admin() %}
+        <p><a href="{{ url_for('agregarTarjetaBD') }}" class="btn-add">Registrar tarjeta nueva</a></p>
+    {% else %}
+        <p><a href="{{ url_for('verPerfil', idUsuario=current_user.idUsuario) }}" class="btn-add">Registrar mi tarjeta en Perfil</a></p>
+    {% endif %}
+    <br>
+    <a href="{{ url_for('menu_principal') }}" class="btn-add">Regresar al Menú Principal</a>
+    <script>
+        function eliminarTarjeta(banco, id) {
+            if (confirm("¿Estás seguro de eliminar la tarjeta de " + banco + "?")) {
+                window.location.href = "/EliminarTarjetaBD/" + id;
+            }
+        }
+    </script>
+{% endblock %}

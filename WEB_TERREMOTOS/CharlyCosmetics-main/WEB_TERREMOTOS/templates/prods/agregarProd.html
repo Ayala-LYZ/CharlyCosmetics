@@ -1,0 +1,18 @@
+{%extends 'base.html'%}
+{%block title%}
+    Agregar Producto
+{%endblock%}
+{%block content%}
+    <h1>Agrega un producto nuevo</h1>
+    <form action="{{url_for('agregarProdBD')}}" method="POST" enctype="multipart/form-data">
+        <label for="nombreP">Nombre:</label>
+        <input type="text" name="NombreP" id="NombreP" required>
+        <br>
+
+        <label for="precioP">Precio:</label>
+        <input type="number" step="0.01" name="PrecioP" id="PrecioP" required>
+        <br>
+        <input type="submit" value="Gardar Producto">
+    </form>
+    <a href="/productos">Regresar</a>
+{%endblock%}

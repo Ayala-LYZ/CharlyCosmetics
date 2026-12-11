@@ -1,0 +1,8 @@
+{%extends "base.html"%}
+{%block tittle%}
+    Error 500
+{%endblock%}
+{%block content%}
+    <h1>Error interno</h1>
+    <img src="{{url_for('static',filename='error500.png')}}" alt="Imagen de error">
+{%endblock%}

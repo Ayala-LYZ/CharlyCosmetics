@@ -1,0 +1,26 @@
+{%extends 'base.html'%}
+{%block title%}
+    Registrate
+{%endblock%}
+
+{%block content%}
+    <h1>Resgistrate aquí</h1>
+    <form method="POST">
+        <label for="NombreU">Nombre:</label>
+        <input type="text" name="NombreU" id="NombreU" required>
+        <br>
+        <label for="CorreoU">Correo:</label>
+        <input type="email" name="CorreoU" id="CorreoU" required>
+        <br>
+        <label for="ContraseñaU">Contraseña:</label>
+        <input type="password" name="ContraseñaU" id="ContraseñaU" required>
+        <br>
+        <input type="submit" value="Registrarse">
+        <br>
+        <a href="/login">Ya tienes una cuenta creada? Inicia sesion aqui</a>
+    </form>
+
+    {%if msg%}
+        <p style="color: red;">{{msg}}</p>
+    {%endif%}
+{%endblock%}

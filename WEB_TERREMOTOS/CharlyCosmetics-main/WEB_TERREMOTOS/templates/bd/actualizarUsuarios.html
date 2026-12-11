@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Modificar Usuario
+{% endblock %}
+
+{% block page_content %}
+    <h1>Actualizar datos del usuario</h1>
+
+    <form method="POST" action="{{ url_for('actualizarUsuarioBD', id=usr.idUsuario) }}" enctype="multipart/form-data">
+        <label for="NombreU">Nombre Completo:</label>
+        <input type="text" name="NombreU" id="NombreU" value="{{ usr.nombre }}" required>
+        <br><br>
+
+        <label for="CorreoU">Correo Electrónico:</label>
+        <input type="email" name="CorreoU" id="CorreoU" value="{{ usr.correo }}" required>
+        <br><br>
+
+        <label for="ContraseñaU">Nueva Contraseña (dejar en blanco para conservar la actual):</label>
+        <input type="password" name="ContraseñaU" id="ContraseñaU">
+        <br><br>
+
+        <!-- Campo para la Foto de Perfil -->
+        <label for="foto">Foto de Perfil:</label>
+        {% if usr.foto %}
+            <br>
+            <img src="{{ url_for('obtenerFotoU', id=usr.idUsuario) }}" alt="Foto actual" class="img-producto" style="width: 100px; margin-bottom: 10px;">
+            <br>
+        {% endif %}
+        <input type="file" name="foto" id="foto" accept="image/*">
+        <br><br>
+        {# [AGREGADO] Selector de Rol para que el Administrador pueda cambiar entre Cliente y Administrador #}
+    <div class="form-group">
+        <label style="color: #d4af37;">Rol</label>
+        <select name="RolU" class="form-control">
+            <option value="Cliente" {% if usr.Rol == 'Cliente' %}selected{% endif %}>Cliente</option>
+            <option value="Administrador" {% if usr.Rol == 'Administrador' %}selected{% endif %}>Administrador</option>
+        </select>
+    </div>
+
+    {# [AGREGADO] Campos de Dirección y Teléfono para que el Admin también pueda editarlos #}
+    <div class="form-group">
+        <label style="color: #d4af37;">Dirección</label>
+        <input type="text" name="DireccionU" class="form-control" value="{{ usr.Direccion or '' }}" maxlength="50">
+    </div>
+
+    <div class="form-group">
+        <label style="color: #d4af37;">Teléfono (10 dígitos)</label>
+        <input type="text" name="TelefonoU" class="form-control" value="{{ usr.telefono or '' }}" maxlength="10" pattern="[0-9]{10}">
+    </div>
+
+        <input type="submit" value="Actualizar Usuario">
+    </form>
+
+    <br>
+    <a href="{{ url_for('mostrar_usuarios_BD') }}" class="btn-add">Regresar</a>
+{% endblock %}

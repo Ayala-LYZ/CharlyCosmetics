@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Inicio | Charly Cosmetics
+{% endblock %}
+
+{% block page_content %}
+    <div class="text-center" style="padding: 30px;">
+        <h1 style="color: #d4af37; margin-bottom: 30px;">Bienvenido a Charly Cosmetics</h1>
+        <a href="{{ url_for('registrarCliente') }}" class="btn btn-warning" style="margin: 5px;">Regístrate</a>
+        <br>
+        <a href="{{ url_for('login') }}" class="btn btn-default" style="margin: 5px;">Inicia Sesión</a>
+        <br>
+        <a href="{{ url_for('catalogo') }}" class="btn btn-link" style="color: #d4af37; margin-top: 10px;">Continúa como invitado</a>
+    </div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}Editar Perfil - Charly Cosmetics{% endblock %}
+
+{% block page_content %}
+<div class="row">
+    <div class="col-md-6 col-md-offset-3">
+        <div style="background-color: #1a1a1a; border: 1px solid #d4af37; padding: 30px; border-radius: 5px; margin-top: 20px;">
+            <h2 class="text-center" style="color: #d4af37; margin-bottom: 25px;">Editar Mi Perfil</h2>
+
+            {% if msg %}
+                <div class="alert alert-danger">{{ msg }}</div>
+            {% endif %}
+
+            <form action="{{ url_for('editarPerfil', idUsuario=user.idUsuario) }}" method="POST" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label style="color: #d4af37;">Nombre Completo *</label>
+                    <input type="text" name="NombreU" class="form-control" value="{{ user.nombre }}" maxlength="60" required>
+                </div>
+
+                <div class="form-group">
+                    <label style="color: #d4af37;">Correo Electrónico *</label>
+                    <input type="email" name="CorreoU" class="form-control" value="{{ user.correo }}" maxlength="50" required>
+                </div>
+
+                <div class="form-group">
+                    <label style="color: #d4af37;">Dirección de Envío</label>
+                    <input type="text" name="DireccionU" class="form-control" value="{{ user.Direccion or '' }}" maxlength="50" placeholder="Calle, número, colonia...">
+                </div>
+
+                <div class="form-group">
+                    <label style="color: #d4af37;">Teléfono (10 dígitos)</label>
+                    <input type="text" name="TelefonoU" class="form-control" value="{{ user.telefono or '' }}" maxlength="10" pattern="[0-9]{10}" placeholder="3511234567">
+                </div>
+
+                <div class="form-group">
+                    <label style="color: #d4af37;">Nueva Contraseña (dejar en blanco para no cambiar)</label>
+                    <input type="password" name="ContrasenaU" class="form-control" placeholder="••••••••">
+                </div>
+
+                <div class="form-group">
+                    <label style="color: #d4af37;">Cambiar Foto de Perfil</label>
+                    <input type="file" name="foto" class="form-control" accept="image/*">
+                </div>
+
+                <div class="text-center" style="margin-top: 25px;">
+                    <a href="{{ url_for('verPerfil', idUsuario=user.idUsuario) }}" class="btn btn-default" style="margin-right: 10px;">Cancelar</a>
+                    <button type="submit" class="btn btn-warning">Guardar Cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
