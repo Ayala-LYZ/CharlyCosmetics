@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Catálogo | Charly Cosmetics{% endblock %}
+
+{#Muestra el titulo de la categoria activa o del catalogo general#}
+{% block page_content %}
+    <h1>
+        {% if categoria_actual %}
+            Colección: {{ categoria_actual.nombre }}
+        {% else %}
+            Catálogo Exclusivo
+        {% endif %}
+    </h1>
+
+    {#Botones para filtrar productos por categoria o ver todos#}
+    <div class="category-bar">
+        <a href="{{ url_for('catalogo') }}" class="btn-cat {% if not categoria_actual %}active{% endif %}">
+            Todos
+        </a>
+        {% for cat in categorias %}
+            <a href="{{ url_for('catalogo', idCategoria=cat.idCategoria) }}"
+               class="btn-cat {% if categoria_actual and categoria_actual.idCategoria == cat.idCategoria %}active{% endif %}">
+                {{ cat.nombre }}
+            </a>
+        {% endfor %}
+    </div>
+
+    {% if productos %}
+        <div class="row">
+            {% for p in productos %}
+                <div class="col-sm-6 col-md-4">
+                    <div class="product-card">
+                        <div class="product-card-img-wrap">
+                            {% if p.foto %}
+                                <img src="{{ url_for('obtenerFoto', idProd=p.idProducto) }}" alt="{{ p.Nombre }}">
+                            {% else %}
+                                <img src="{{ url_for('static', filename='0.jpg') }}" alt="{{ p.Nombre }}">
+                            {% endif %}
+                        </div>
+
+                        <div class="product-card-body">
+                            <div>
+                                {% if p.categoria %}
+                                    <span class="badge-gold">{{ p.categoria.nombre }}</span>
+                                {% endif %}
+                                <h3 class="product-title">{{ p.Nombre }}</h3>
+                                <p>{{ p.Descripcion or 'Cosmético de alta gama.' }}</p>
+                                {% if p.Especificacion %}
+                                    <p><small>{{ p.Especificacion }}</small></p>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <div class="product-price">${{ '%.2f'|format(p.precio) }}</div>
+                                <p><small>Disponibles: {{ p.Existencia }}</small></p>
+
+                                {#Formulario para enviar el producto y la cantidad deseada al carrito#}
+                                {% if p.Existencia > 0 %}
+                                    <form method="POST" action="{{ url_for('agregarCarrito', idProducto=p.idProducto) }}">
+                                        <div class="input-group" style="margin-bottom: 10px;">
+                                            <input type="number" name="cantidad" value="1" min="1" max="{{ p.Existencia }}" class="form-control" style="margin-bottom:0;">
+                                            <span class="input-group-btn">
+                                                <button type="submit" class="btn-submit" style="padding: 9px 14px;">+ Carrito</button>
+                                            </span>
+                                        </div>
+                                    </form>
+                                {% else %}
+                                    <span class="badge-gold" style="color: #ff4d4d; border-color: #ff4d4d;">Agotado</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="text-center" style="padding: 40px 0;">
+            <p>No hay productos disponibles en esta categoría por el momento.</p>
+            <a href="{{ url_for('catalogo') }}" class="btn-add">Ver todo el catálogo</a>
+        </div>
+    {% endif %}
+{% endblock %}

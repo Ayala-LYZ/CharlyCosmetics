@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}
+    Consulta de Productos
+{% endblock %}
+
+{% block content %}
+    <h1>Listado De Productos</h1>
+    <table border="1px">
+        <tr>
+            <th>Clave</th>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Actualizar</th>
+            <th>Eliminar</th>
+        </tr>
+        {% for p in prods %}
+        <tr>
+            <td>{{ p["Id"] }}</td>
+            <td><a href="/Producto/{{ p['Id'] }}">{{ p["Nombre"] }}</a></td>
+            <td>${{ p["Precio"] }}</td>
+            <td><a href="/ActualizarProducto/{{ p['Id'] }}">Actualizar</a></td>
+            <td><a href="/EliminarProducto/{{ p['Id'] }}">Eliminar</a></td>
+        </tr>
+        {% endfor %}
+    </table> 
+    <p><a href="/AgregarProducto">Registrar producto nuevo</a></p>
+{% endblock %}

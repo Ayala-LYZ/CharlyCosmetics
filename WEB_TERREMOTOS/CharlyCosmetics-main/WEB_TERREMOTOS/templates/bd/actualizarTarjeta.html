@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Actualizar Tarjeta
+{% endblock %}
+
+{% block page_content %}
+    <h1>Actualizar Tarjeta</h1>
+
+    <form method="POST">
+        <label for="NumeroT">Número de Tarjeta:</label><br>
+        <input type="text" name="NumeroT" id="NumeroT" value="{{ tarjeta.Numero }}" required><br><br>
+
+        <label for="BancoT">Banco:</label><br>
+        <input type="text" name="BancoT" id="BancoT" value="{{ tarjeta.Banco }}" required><br><br>
+
+        <label for="SaldoT">Saldo:</label><br>
+        <input type="number" step="0.01" name="SaldoT" id="SaldoT" value="{{ tarjeta.Saldo }}" required><br><br>
+
+        <label for="EstatusT">Estatus (1 para Activo, 0 para Inactivo):</label><br>
+        <input type="number" name="EstatusT" id="EstatusT" value="{{ tarjeta.Estatus }}" required><br><br>
+
+        <!-- Si tu tarjeta también guarda o relaciona un usuario, puedes agregar el select aquí: -->
+        <!-- 
+        <label for="UsuarioT">Usuario:</label><br>
+        <select name="UsuarioT" id="UsuarioT">
+            {% for u in usuarios %}
+                <option value="{{ u.idUsuario }}" {% if tarjeta.idUsuario == u.idUsuario %}selected{% endif %}>{{ u.NombreCompleto }}</option>
+            {% endfor %}
+        </select><br><br>
+        -->
+
+        <input type="submit" value="Guardar Cambios">
+    </form>
+
+    <br>
+    <a href="{{ url_for('mostrar_tarjetas_BD') }}"class="btn-add">Regresar</a>
+{% endblock %}
