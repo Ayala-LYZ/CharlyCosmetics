@@ -3,11 +3,9 @@ from datetime import timedelta
 from flask import Flask, Response, flash, redirect, render_template, request, session, url_for
 from flask_bootstrap import Bootstrap
 from flask_login import LoginManager, current_user, login_required, login_user, logout_user
-# Traemos Pedido y DetallePedido del DAO para poder registrar las compras en la base de datos
 from modelo.Dao import Carrito, Categoria, DetalleCarrito, DetallePedido, Pedido, Producto, Tarjeta, Usuario, db
 
 app = Flask(__name__)
-# Inicializa Flask-Bootstrap para usar sus plantillas base y componentes
 bootstrap = Bootstrap(app)
 
 app.config['SQLALCHEMY_DATABASE_URI'] = ('mysql+pymysql://root:1234@localhost:3306/charly_cosmetics_db')
@@ -590,7 +588,7 @@ def eliminarTarjetaBD(id):
 def error_404(e):
     return render_template('404.html'), 404
 
-
+    
 @app.errorhandler(500)
 def error_500(e):
     return render_template('500.html'), 500
